@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="720" viewBox="0 0 1920 720">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#253459"/><stop offset=".58" stop-color="#738caf"/><stop offset="1" stop-color="#dce0e8"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#e9ebf8" stop-opacity=".8"/><stop offset="1" stop-color="#e9ebf8" stop-opacity="0"/></radialGradient>
+<linearGradient id="near" x2="0" y2="1"><stop stop-color="#516c93"/><stop offset="1" stop-color="#243957"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#abc2d8"/><stop offset="1" stop-color="#536d92"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h1920v720H0z"/>
+<circle cx="1332" cy="156" r="220" fill="url(#glow)"/><circle cx="1332" cy="156" r="63" fill="#f4f2f5" opacity=".91"/>
+<g fill="#eff5ff" opacity=".7"><circle cx="191" cy="98" r="2"/><circle cx="467" cy="54" r="2"/><circle cx="671" cy="145" r="2"/><circle cx="901" cy="69" r="3"/><circle cx="1163" cy="76" r="1.8"/><circle cx="1591" cy="103" r="2"/><circle cx="1832" cy="61" r="2"/><path d="M350 119v22m-11-11h22M1656 167v20m-10-10h20M1078 203v12m-6-6h12" stroke="#eef5ff" stroke-width="1.5"/></g>
+<path d="M0 431 140 338 229 371 394 209 492 284 558 270 745 368 900 299 1055 336 1188 248 1334 342 1509 218 1636 319 1778 230 1920 315V720H0Z" fill="#748aa9"/>
+<path d="M0 487 180 390 331 428 521 308 648 386 811 316 975 427 1116 348 1302 399 1479 306 1613 386 1725 338 1920 421V720H0Z" fill="#5d789c"/>
+<path d="M0 500 210 450 358 490 574 433 730 506 934 423 1112 487 1320 443 1490 489 1640 426 1787 479 1920 441V720H0Z" fill="#476387"/>
+<rect y="515" width="1920" height="205" fill="url(#water)"/>
+<g fill="none" stroke="#dbeaf4" opacity=".34" stroke-linecap="round"><path d="M100 551h298m50 0h171m472 9h310m47 0h90M750 590h310m105 23h440M63 639h460m48 0h270m214 32h540" stroke-width="3"/><path d="M1193 536h248m-329 45h366m-267 35h222m-327 44h452" stroke-width="2"/></g>
+<path d="M0 506Q190 471 355 550T637 720H0ZM1920 486q-177 11-333 72t-238 162h571Z" fill="url(#near)"/>
+</svg>
