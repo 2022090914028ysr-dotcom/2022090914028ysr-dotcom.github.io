@@ -19,7 +19,7 @@ export const navBarConfig: NavBarConfig = {
 }
 
 export const profileConfig: ProfileConfig = {
-  avatar: '/images/小特.svg',
+  avatar: '/images/小特.jpg',
   name: 'Ada',
   bio: 'Software Engineering · AI & Robotics',
   links: githubUser ? [{ name: 'GitHub', icon: 'fa6-brands:github', url: 'https://github.com/' + githubUser }] : [],
