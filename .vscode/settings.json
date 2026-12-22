@@ -1,0 +1,6 @@
+{
+    "markdown.copyFiles.destination": {
+        "/src/content/posts/**/*": "/public/images/${documentBaseName}/"
+    },
+    "markdown.updateLinksOnFileMove.enabled": "always"
+}

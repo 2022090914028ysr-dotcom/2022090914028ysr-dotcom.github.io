@@ -13,10 +13,10 @@ draft: false
 ### 被动双目视觉的局限性
 对于被动双目视觉,左右摄像头各自拍下一张图片,寻找对应像素.
 
-但如果拍摄的对象是空白的墙,该如何确定对应像素呢.我们可以将这种问题称为correspondence ambiguity(对应关系歧义).
+但如果拍摄的对象是空白的墙,该如何确定对应像素呢.我们可以将这种问题称为**对应关系歧义(correspondence ambiguity)**.
 
 ### 结构光的处理方法
-![alt text](image.png)
+![alt text](../../../public/images/nsl-slam/image.png)
 结构光相机不完全依赖自然纹理,而是主动投射特定的图案,例如红外散斑,然后根据对应关系计算深度.
 
 ## 三角测距公式 
@@ -36,7 +36,7 @@ $$
 
 这个公式背后是很基础的**相似三角形(similar triangles)**.
 
-![alt text](image-2.png)
+![alt text](../../../public/images/nsl-slam/image-2.png)
 
 ### 分别计算左右相机的成像位置
 
@@ -88,7 +88,7 @@ CNN中所谓卷积操作,本质上就是滑动,对应元素相乘,求和.
 
 经典的图像分类CNN架构(并非所有CNN必须采用这种架构)
 
-![alt text](image-5.png)
+![alt text](../../../public/images/nsl-slam/image-5.png)
 
 ### 卷积核(Kernal)
 
@@ -206,6 +206,70 @@ $$
 
 在训练中,卷积层和全连接层的参数通常会共同更新.
 
+### ReLU激活函数
+
+ReLU全称Rectified Linear Unit(修正线性单元).
+
+它的数学公式很简单:
+
+$$
+\operatername{ReLU}(z)=\max(0,z)
+$$
+
+$$
+\operatorname{ReLU}(z)=
+\begin{cases}
+z, & z>0 \\
+0, & z\leq 0
+\end{cases}
+$$
+
+也就是说,正数保持不变,负数变成0.
+![alt text](../../../public/images/nsl-slam/image-6.png)
+
+在卷积层到全连接层经过ReLU激活函数的处理:
+
+$$
+x\xrightarrow{Wx+b}z\xrightarrow{\operatorname{ReLU}}a
+$$
+
+为什么需要激活函数?
+
+假如我们有两层全连接层,但是不使用任何激活函数,则有:
+
+第一层:
+
+$$
+z_1=W_1x+b_1
+$$
+
+将第一层代入第二层得到:
+
+$$
+z_2=W_2z_1+b_2
+$$
+
+展开:
+
+$$
+z_2=W_2W_1x+W_2b_1+b_2
+$$
+
+令
+
+$$
+W'=W_2W_1
+$$
+
+$$
+b'=W_2b_1+b_2
+$$
+
+$$
+\boxed{z_2=W'x+b'}
+$$
+
+由此可以发现,其实无论叠多少层,如果中间没有非线性运算,本质上仍然都是一个仿射变换.激活函数的重要作用就是引入非线性,使神经网络能够学习更加复杂的函数.
 
 ## Depth Anything V2
 
@@ -229,7 +293,7 @@ Depth Anything V2是一个**单目深度估计模型(Monocular Depth Estimation 
 
 Depth Anything V2的计算过程可以抽象如下:
 
-![alt text](image-3.png)
+![alt text](../../../public/images/nsl-slam/image-3.png)
 
 假设一个神经网络的计算过程为:
 
@@ -310,7 +374,7 @@ for param in depth_anything.parameters():
 
 RAFT-Stereo是一个专门用于双目图像匹配,估计视差的深度学习模型.
 
-![alt text](Snipaste_2026-12-08_11-40-07.png)
+![alt text](../../../public/images/nsl-slam/Snipaste_2026-12-08_11-40-07.png)
 
 RAFT-Stereo就是专门负责解决$x_L$和$x_R$对应关系的问题的,进而得到视差d.
 
@@ -340,7 +404,7 @@ $$
 
 我们已经知道,卷积核里的权重是通过训练获得的,那么计算机要如何知道应该增大哪个权重,又应该减小哪个权重呢?这时候就需要损失函数,反向传播和优化器的共同工作.
 
-![alt text](image-4.png)
+![alt text](../../../public/images/nsl-slam/image-4.png)
 
 **损失函数(Loss Function)**是一个用于衡量模型预测结果与真实结果之间差距的数学函数.这个数字一般来说越小越好.
 
