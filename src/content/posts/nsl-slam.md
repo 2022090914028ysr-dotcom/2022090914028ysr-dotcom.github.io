@@ -1,5 +1,5 @@
 ---
-title: NSL-SLAM基础知识
+title: 论文阅读 | NSL-SLAM基础知识
 published: 2026-12-04
 description: "Hello World!"
 tags: [C++,视觉SLAM]
